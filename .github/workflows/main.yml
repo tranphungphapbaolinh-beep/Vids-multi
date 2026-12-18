@@ -1,22 +1,22 @@
-name: Build Vids Multi v2.0 APK
+name: Build Vids Multi v2.3 APK
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Unzip source
-        run: unzip -o VidsMulti_v2.0_PhapBao.zip
-      - uses: actions/setup-java@v4
+        run: unzip -o *.zip
+      - uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.7'
       - name: Build APK
         run: gradle assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
-          name: VidsMulti-v2.0-PhapBao-APK
+          name: VidsMulti-v2.3-PhapBao-APK
           path: app/build/outputs/apk/debug/app-debug.apk
